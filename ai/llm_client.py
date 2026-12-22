@@ -1,10 +1,12 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 """Provider-independent LLM access (Chapter 7).
 
 The rest of CIV-5 only ever calls  client.complete(system, user) -> str.
 Swapping OpenAI, Ollama or another OpenAI-compatible server means changing
 environment variables, not code.
 """
-import os
 import time
 
 
@@ -22,18 +24,18 @@ class OpenAICompatibleClient(LLMClient):
     (for example Ollama at http://localhost:11434/v1)."""
 
     def __init__(self, base_url=None, api_key=None, model=None,
-                 temperature=0.2, max_tokens=3000, retries=2, timeout=200,
+                 temperature=0.2, max_tokens=1500, retries=2, timeout=200,
                  json_mode=True, token_param="max_tokens"):
-        from openai import OpenAI         
-        self.model = model or os.environ["LLM_MODEL"]
+        from openai import OpenAI      
+        self.model = os.environ.get("LLM_MODEL")
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.retries = retries
         self.json_mode = json_mode
         self.token_param = token_param     # some newer models want "max_completion_tokens"
         self.client = OpenAI(
-            base_url=base_url or os.environ.get("LLM_BASE_URL") or None,
-            api_key=api_key or os.environ.get("LLM_API_KEY", "not-needed"),
+            base_url=os.environ.get("LLM_BASE_URL"),
+            api_key=os.environ.get("LLM_API_KEY"),
             timeout=timeout,
         )
         self.calls = 0

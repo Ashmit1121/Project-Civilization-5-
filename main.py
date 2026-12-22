@@ -5,7 +5,7 @@ from agents.farmer import Farmer
 from agents.leader import Leader
 from agents.llm_agent import LLMAgent
 from agents.miner import Miner
-from ai.llm_client import make_client_from_env
+from ai.llm_client import OpenAICompatibleClient
 from config import HARSH
 from simulation.engine import SimulationEngine
 
@@ -32,7 +32,7 @@ def print_day(snap):
 
 
 if __name__ == "__main__":
-    client = make_client_from_env()                   # fake unless LLM_PROVIDER is set
+    client = OpenAICompatibleClient(OpenAICompatibleClient)                   # fake unless LLM_PROVIDER is set
     agents = build_agents(client)
     engine = SimulationEngine(CFG, agents=agents).run()
     for snap in engine.history:
