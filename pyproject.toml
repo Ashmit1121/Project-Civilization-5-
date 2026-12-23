@@ -1,0 +1,20 @@
+[project]
+name = "civ5"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Kushagra Gaur", email = "kushagra.gaur.2006@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.74.1",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+civ5 = "civ5:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
