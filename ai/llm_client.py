@@ -16,7 +16,7 @@ class OpenAICompatibleClient(LLMClient):
     """Works with the OpenAI API and with servers that copy its chat format
     (for example Ollama at http://localhost:11434/v1)."""
     def __init__(self, base_url=None, api_key=None, model=None,
-                 temperature=0.2, max_tokens=1500, retries=2, timeout=200,
+                 temperature=0.2, max_tokens=1500, retries=2, timeout=50,
                  json_mode=True, token_param="max_tokens"):
         from openai import OpenAI          # imported lazily: only needed for real calls
         self.model = os.environ.get("LLM_MODEL")

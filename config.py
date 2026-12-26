@@ -3,7 +3,7 @@ from dataclasses import dataclass, field, replace
 
 @dataclass(frozen=True)
 class Config:
-    seed: int = 87
+    seed: int = 987345
     days: int = 10
 
     # --- starting world ---

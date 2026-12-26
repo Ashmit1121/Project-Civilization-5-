@@ -9,6 +9,7 @@ from config import Config, DEFAULT
 from simulation.actions import ActionExecutor
 from simulation.events import EventSystem
 from world.world_state import WorldState
+from tqdm import tqdm
 def build_agents(cfg: Config):
     """Turn order matters: Economist reports first, then Leader reacts, then workers."""
     order = [Economist(), Leader(), Farmer(), Miner(), Builder()]
@@ -31,7 +32,7 @@ class SimulationEngine:
         self.stats = {"food_produced": 0, "actions": 0, "actions_ok": 0}
     # -----------------------------------------------------------------
     def run(self, days: int = None):
-        for _ in range(days or self.cfg.days):
+        for _ in tqdm(range(days or self.cfg.days),desc="Days",total=30):
             self.run_one_day()
             if self.collapsed:
                 break
